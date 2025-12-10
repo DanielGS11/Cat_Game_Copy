@@ -7,7 +7,7 @@ import 'package:flutter_application_cat_game/data/data_avatar.dart';
 [X] TODO: Funcionalidad para seleccionar y quitar la selección de un personaje.
 [] TODO: Mostrar el mensaje cuando se selecciona un personaje. 
 [X] TODO: Funcionalidad del botón de la parte superior derecha.
-[] TODO: Mi código es legible y está bien comentando.
+[X] TODO: Mi código es legible y está bien comentando.
  */
 
 class AvatarScreen extends StatefulWidget {
@@ -50,12 +50,13 @@ class _AvatarScreen extends State<AvatarScreen> {
                 // Compruebo que haya algun avatar seleccionado
                 if (avatarSelection.values.any((a) => a == true)) {
                   /*
-                  Guardo la id del avatar seleccionado y añado el avatar
+                  Guardo la id del avatar seleccionado y añado el avatar y el id
                   a la lista de dato del usuario y lo envio a la siguiente
                   pantalla
                 */
                   int idSelected = avatarSelection.entries.firstWhere((entry) => entry.value == true).key;
                   Image avatar = Image.asset("avatars/avatar_$idSelected.png");
+                  //userData.add(idSelected);
                   //userData.add(avatar);
                   Navigator.pushNamed(
                     context,
