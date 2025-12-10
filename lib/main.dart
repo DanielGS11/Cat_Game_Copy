@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_cat_game/select_avatar.dart';
+import 'package:flutter_application_cat_game/terms_conditions.dart';
+
+import 'glass_tile_game.dart';
+import 'home.dart';
+import 'opponents.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,6 +15,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return MaterialApp(
+      initialRoute: '/',
+
+      routes: {
+        '/': (context) => HomeScreen(),
+        '/Terms_Conditions': (context) => TermsConditionsScreen(),
+        '/Select_Avatar': (context) => AvatarScreen(),
+        '/Oponents': (context) => OponentScreen(),
+        '/Game': (context) => GlassGameScreen(),
+      },
+    );
   }
 }

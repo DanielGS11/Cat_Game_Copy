@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 /*
 [] TODO: Añadir elementos y estilos de la cabecera. 
 [] TODO: Crear y añadir elementos y estilos de un personaje. 
@@ -9,3 +10,17 @@
 [] TODO: Se mantienen los estilos de los elementos seleccionados cuando hacemos scroll. 
 [] TODO: Mi código es legible y está bien comentando.
  */
+
+class OponentScreen extends StatefulWidget {
+  const OponentScreen({super.key});
+
+  @override
+  State<OponentScreen> createState() => _OponentScreen();
+}
+
+class _OponentScreen extends State<OponentScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold();
+  }
+}
