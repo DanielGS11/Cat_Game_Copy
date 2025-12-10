@@ -300,7 +300,7 @@ class _HomeScreen extends State<HomeScreen> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(3),
                 ),
-                backgroundColor: Color.fromRGBO(239, 56, 103, 50),
+                backgroundColor: Color.fromRGBO(239, 56, 103, 10),
               ),
 
               // Contenido visual del boton, que sera un icono y un texto
