@@ -94,7 +94,7 @@ class _TermsConditionsScreen extends State<TermsConditionsScreen> {
                       );
                     });
                   },
-                  icon: Icon(Icons.gamepad),
+                  icon: Icon(Icons.gamepad, color: Color.fromRGBO(239, 56, 103, 10)),
                 ),
               ]
             : [],

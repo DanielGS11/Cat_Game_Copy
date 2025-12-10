@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_cat_game/select_avatar.dart';
 import 'package:flutter_application_cat_game/terms_conditions.dart';
+import 'package:flutter_application_cat_game/winner.dart';
 
 import 'glass_tile_game.dart';
 import 'home.dart';
@@ -24,6 +25,7 @@ class MyApp extends StatelessWidget {
         '/Select_Avatar': (context) => AvatarScreen(),
         '/Oponents': (context) => OponentScreen(),
         '/Game': (context) => GlassGameScreen(),
+        '/Winner': (context) => Winner()
       },
     );
   }
