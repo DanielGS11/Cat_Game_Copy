@@ -27,6 +27,8 @@ class _AvatarScreen extends State<AvatarScreen> {
       DataAvatar.rawData[i]["id"]: false,
   };
 
+  int idSelected = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,14 +49,15 @@ class _AvatarScreen extends State<AvatarScreen> {
           IconButton(
             onPressed: () {
               setState(() {
-                // Compruebo que haya algun avatar seleccionado
-                if (avatarSelection.values.any((a) => a == true)) {
+                /*
+                 Compruebo que haya algun avatar seleccionado si la id esta
+                 llena
+                 */
+                if (idSelected != 0) {
                   /*
-                  Guardo la id del avatar seleccionado y añado el avatar y el id
-                  a la lista de dato del usuario y lo envio a la siguiente
-                  pantalla
-                */
-                  int idSelected = avatarSelection.entries.firstWhere((entry) => entry.value == true).key;
+                  Añado el avatar y el id a la lista de dato del usuario y lo
+                  envio a la siguiente pantalla
+                  */
                   Image avatar = Image.asset("avatars/avatar_$idSelected.png");
                   //userData.add(idSelected);
                   //userData.add(avatar);
@@ -76,68 +79,75 @@ class _AvatarScreen extends State<AvatarScreen> {
 
       body: Center(
         // Gridview donde estaran todos los avatares a seleccionar
-        child: GridView.count(
-          // Proporciono las columnas y espaciado entre elementos
-          crossAxisCount: 3,
-          mainAxisSpacing: 10,
-
-          /*
-           Indico que el gridview sera una lista con tantos elementos como
-           datos de avatares haya y creo un indice para recorrer
-           */
-          children: List.generate(avatarSelection.length, (index) {
-            // Guardo el id temporalmente del avatar en el que se pone el indice
-            int id = avatarSelection.keys.toList()[index];
-
+        child: Container(
+          margin: EdgeInsets.all(10),
+          child: GridView.count(
+            // Proporciono las columnas y espaciado entre elementos
+            crossAxisCount: 3,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+          
+          
             /*
-             Creo un Gesture detector para comprobar si el usuario hace doble
-             toque o tpque largo
+             Indico que el gridview sera una lista con tantos elementos como
+             datos de avatares haya y creo un indice para recorrer
              */
-            return GestureDetector(
+            children: List.generate(avatarSelection.length, (index) {
+              // Guardo el id temporalmente del avatar en el que se pone el indice
+              int id = avatarSelection.keys.toList()[index];
+          
               /*
-              Si hace toque largo, deselecciono todos en la lista, por si hay
-              algun seleccionado, y selecciono (true) el que toque buscandolo
-              por la id temporal guardada
+               Creo un Gesture detector para comprobar si el usuario hace doble
+               toque o tpque largo
                */
-              onLongPress: () {
-                setState(() {
-                  avatarSelection.updateAll((id, bool) => bool = false);
-                  avatarSelection[id] = true;
-                });
-              },
-
-              // Si hace doble toque, se deselecciona el avatar
-              onDoubleTap: () {
-                setState(() {
-                  avatarSelection[id] = false;
-                });
-              },
-
-              // Crea el contenedor con el avatar, su tamaño y margenes
-              child: Container(
-                margin: EdgeInsets.all(10),
-                padding: EdgeInsets.all(30),
-                height: 128,
-                width: 128,
-
-                // Forma del contenedor
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  // Color en funcion de si se selecciona o no
-                  color: avatarSelection[id]!
-                      ? Color.fromRGBO(176, 32, 77, 10)
-                      : Color.fromRGBO(14, 83, 98, 10),
+              return GestureDetector(
+                /*
+                Si hace toque largo, deselecciono todos en la lista, por si hay
+                algun seleccionado, y selecciono (true) el que toque buscandolo
+                por la id temporal guardada
+                 */
+                onLongPress: () {
+                  setState(() {
+                    avatarSelection.updateAll((id, bool) => bool = false);
+                    avatarSelection[id] = true;
+                    idSelected = id;
+                  });
+                },
+          
+                // Si hace doble toque, se deselecciona el avatar
+                onDoubleTap: () {
+                  setState(() {
+                    avatarSelection[id] = false;
+                    idSelected = 0;
+                  });
+                },
+          
+                // Crea el contenedor con el avatar, su tamaño y margenes
+                child: Container(
+                  height: 128,
+                  width: 128,
+          
+                  // Forma del contenedor
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    // Color en funcion de si se selecciona o no
+                    color: avatarSelection[id]!
+                        ? Color.fromRGBO(176, 32, 77, 10)
+                        : Color.fromRGBO(14, 83, 98, 10),
+                  ),
+          
+                  // Imagen, buscada por el id
+                  child: Center(
+                    child: Image.asset(
+                      "avatars/avatar_$id.png",
+                      height: 64,
+                      width: 64,
+                    ),
+                  ),
                 ),
-
-                // Imagen, buscada por el id
-                child: Image.asset(
-                  "avatars/avatar_$id.png",
-                  fit: BoxFit.contain,
-                  width: 64,
-                ),
-              ),
-            );
-          }),
+              );
+            }),
+          ),
         ),
       ),
     );

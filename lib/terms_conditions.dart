@@ -24,6 +24,9 @@ class _TermsConditionsScreen extends State<TermsConditionsScreen> {
   final _scrollController = ScrollController();
   int numOponents = 1;
 
+  // Texto del Terminos y Condiciones
+  final loremText = lorem(paragraphs: 3, words: 1000);
+
   // Aqui creo la variable que decidira si el boton del appBar aparece o no
   bool iconAppBarEnabled = false;
 
@@ -59,6 +62,7 @@ class _TermsConditionsScreen extends State<TermsConditionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+
     //List<dynamic> userData = ModalRoute.of(context)?.settings.arguments as List<dynamic>;
     return Scaffold(
       appBar: AppBar(
@@ -126,11 +130,10 @@ class _TermsConditionsScreen extends State<TermsConditionsScreen> {
                  */
                 child: Container(
                   margin: EdgeInsets.fromLTRB(50, 20, 50, 0),
-                  child: Text(lorem(paragraphs: 3, words: 1000)
+                  child: Text(loremText)
                   ),
                 ),
               ),
-            ),
 
             // 2º Expanded con la barra que definira el numero de oponentes
             Expanded(
@@ -138,36 +141,47 @@ class _TermsConditionsScreen extends State<TermsConditionsScreen> {
                le asigno el valor inicial, que es la variable de los oponentes,
                que al principio es 1, y se cambiara conforme mueva la barra
                */
-              child: Slider(
-                value: numOponents.roundToDouble(),
-                // Le doy un valor minimo y maximo a la barra
-                min: 1,
-                max: DataAvatar.rawData.length.roundToDouble() - 1,
+              child: Container(
+                margin: EdgeInsets.fromLTRB(50, 0, 50, 0),
+                child: Row(
+                  children: [
+                    Icon(Icons.people),
 
-                /*
-                Doy color a la parte de la barra rellena, al puntero y a la
-                parte de la barra no rellena
-                 */
-                activeColor: Color.fromRGBO(14, 83, 98, 10),
-                thumbColor: Color.fromRGBO(176, 32, 77, 10),
-                inactiveColor: Color.fromRGBO(176, 32, 77, 10),
+                    Expanded(
+                      child: Slider(
+                        value: numOponents.roundToDouble(),
+                        // Le doy un valor minimo y maximo a la barra
+                        min: 1,
+                        max: DataAvatar.rawData.length.roundToDouble() - 1,
 
-                /*
-                 Se divide en tantas secciones como datos de la clase
-                 data_avatar haya - 1 que es porque tambien cuenta el propio
-                 jugador, asi no hay mas jugadores que datos en la clase
-                 */
-                divisions: DataAvatar.rawData.length - 1,
+                        /*
+                        Doy color a la parte de la barra rellena, al puntero y a la
+                        parte de la barra no rellena
+                         */
+                        activeColor: Color.fromRGBO(14, 83, 98, 10),
+                        thumbColor: Color.fromRGBO(176, 32, 77, 10),
+                        inactiveColor: Color.fromRGBO(176, 32, 77, 10),
 
-                // Muestro el valor que tiene el puntero de la barra al moverlo
-                label: numOponents.toString(),
+                        /*
+                         Se divide en tantas secciones como datos de la clase
+                         data_avatar haya - 1 que es porque tambien cuenta el propio
+                         jugador, asi no hay mas jugadores que datos en la clase
+                         */
+                        divisions: DataAvatar.rawData.length - 1,
 
-                // Aqui cambio el valor de los oponentes segun el puntero
-                onChanged: (value) {
-                  setState(() {
-                    numOponents = value.round();
-                  });
-                },
+                        // Muestro el valor que tiene el puntero de la barra al moverlo
+                        label: numOponents.toString(),
+
+                        // Aqui cambio el valor de los oponentes segun el puntero
+                        onChanged: (value) {
+                          setState(() {
+                            numOponents = value.round();
+                          });
+                        },
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
