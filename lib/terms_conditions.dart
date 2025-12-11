@@ -62,8 +62,14 @@ class _TermsConditionsScreen extends State<TermsConditionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    /*
+    Recogo los parametros de la anterior pantalla. La lista tiene los elementos:
+    Posicion 0: name,
+    Posicion 1: lastName
+    Posicion 2: age
+     */
+    List<dynamic> userData = ModalRoute.of(context)!.settings.arguments as List<dynamic>;
 
-    //List<dynamic> userData = ModalRoute.of(context)?.settings.arguments as List<dynamic>;
     return Scaffold(
       appBar: AppBar(
         // Titulo centrado del appBar con su color y estilo
@@ -90,11 +96,11 @@ class _TermsConditionsScreen extends State<TermsConditionsScreen> {
                       Añado el numero de oponentes a la lista de datos
                       del usuario y lo envio a la siguiente pantalla
                        */
-                      //userData.add(numOponents);
+                      userData.add(numOponents);
                       Navigator.pushNamed(
                         context,
                         "/Select_Avatar",
-                        //arguments: userData
+                        arguments: userData
                       );
                     });
                   },

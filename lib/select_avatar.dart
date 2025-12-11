@@ -31,6 +31,15 @@ class _AvatarScreen extends State<AvatarScreen> {
 
   @override
   Widget build(BuildContext context) {
+    /*
+    Recogo los parametros de la anterior pantalla. La lista tiene los elementos:
+    Posicion 0: name,
+    Posicion 1: lastName
+    Posicion 2: age
+    Posicion 3: numOponents
+     */
+    List<dynamic> userData = ModalRoute.of(context)!.settings.arguments as List<dynamic>;
+
     return Scaffold(
       appBar: AppBar(
         // Titulo centrado del appBar con su color y estilo
@@ -58,13 +67,13 @@ class _AvatarScreen extends State<AvatarScreen> {
                   Añado el avatar y el id a la lista de dato del usuario y lo
                   envio a la siguiente pantalla
                   */
-                  Image avatar = Image.asset("avatars/avatar_$idSelected.png");
-                  //userData.add(idSelected);
-                  //userData.add(avatar);
+                  String avatarURL = "avatars/avatar_$idSelected.png";
+                  userData.add(idSelected);
+                  userData.add(avatarURL);
                   Navigator.pushNamed(
                     context,
                     "/Oponents",
-                    //arguments: userData
+                    arguments: userData
                   );
                 }
               });
